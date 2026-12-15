@@ -187,6 +187,9 @@ figure{margin:0}
 .stock__txt{display:grid;gap:5px;min-width:0}
 .stock__logo{height:46px;width:auto;max-width:170px;object-fit:contain;object-position:left center}
 .stock__logo+.stock__txt b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stock__logo--mark+.stock__txt b{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+.stock__logo--mark{height:40px}
+.stock__logo--dark{filter:brightness(0)}
 .stock__grid b{font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .stock__grid span.t{font-size:.82rem;color:var(--muted)}
 .stock__packs{display:flex;align-items:flex-end;height:92px;padding-right:4px}
@@ -373,13 +376,13 @@ dialog.sheet[open]{animation:pop .5s var(--ease)}
     </div>
     <div class="stock__group rv">
       <h3>In stores</h3>
-      <ul class="stock__grid"><li><span class="stock__txt"><b>Carrefour</b><span class="t">Hypermarkets</span></span></li><li><span class="stock__txt"><b>Sharjah Coop</b><span class="t">Co-operative stores</span></span></li><li><span class="stock__txt"><b>GMG</b><span class="t">Supermarkets</span></span></li><li><span class="stock__txt"><b>Grandiose</b><span class="t">Supermarkets</span></span></li><li><span class="stock__txt"><b>Mark &amp; Save</b><span class="t">Discount stores</span></span></li><li><span class="stock__txt"><b>Day to Day</b><span class="t">Hypermarkets</span></span></li><li><span class="stock__txt"><b>Gift markets</b><span class="t">Across the UAE</span></span></li></ul>
+      <ul class="stock__grid"><li><img class="stock__logo stock__logo--mark" src="img/stockists/carrefour.svg" alt="Carrefour logo" loading="lazy" decoding="async"><span class="stock__txt"><b>Carrefour</b><span class="t">Hypermarkets</span></span></li><li><img class="stock__logo" src="img/stockists/sharjah-coop.svg" alt="Sharjah Coop logo" loading="lazy" decoding="async"><span class="stock__txt"><b>Sharjah Coop</b><span class="t">Co-operative stores</span></span></li><li><img class="stock__logo" src="img/stockists/gmg.svg" alt="GMG logo" loading="lazy" decoding="async"><span class="stock__txt"><b>GMG</b><span class="t">Supermarkets</span></span></li><li><img class="stock__logo stock__logo--dark" src="img/stockists/grandiose.png" alt="Grandiose logo" loading="lazy" decoding="async"><span class="stock__txt"><b>Grandiose</b><span class="t">Supermarkets</span></span></li><li><img class="stock__logo" src="img/stockists/mark-and-save.png" alt="Mark &amp; Save logo" loading="lazy" decoding="async"><span class="stock__txt"><b>Mark &amp; Save</b><span class="t">Discount stores</span></span></li><li><img class="stock__logo" src="img/stockists/day-to-day.svg" alt="Day to Day logo" loading="lazy" decoding="async"><span class="stock__txt"><b>Day to Day</b><span class="t">Hypermarkets</span></span></li><li><span class="stock__txt"><b>Gift markets</b><span class="t">Across the UAE</span></span></li></ul>
     </div>
     <div class="stock__group rv">
       <h3>Online and delivery</h3>
-      <ul class="stock__grid"><li><span class="stock__txt"><b>Amazon</b><span class="t">Online marketplace</span></span></li><li><span class="stock__txt"><b>noon</b><span class="t">Online marketplace</span></span></li><li><span class="stock__txt"><b>Careem</b><span class="t">Delivery app</span></span></li><li><span class="stock__txt"><b>Talabat</b><span class="t">Delivery app</span></span></li></ul>
+      <ul class="stock__grid"><li><img class="stock__logo" src="img/stockists/amazon.svg" alt="Amazon logo" loading="lazy" decoding="async"><span class="stock__txt"><b>Amazon</b><span class="t">Online marketplace</span></span></li><li><img class="stock__logo" src="img/stockists/noon.svg" alt="noon logo" loading="lazy" decoding="async"><span class="stock__txt"><b>noon</b><span class="t">Online marketplace</span></span></li><li><img class="stock__logo" src="img/stockists/careem.svg" alt="Careem logo" loading="lazy" decoding="async"><span class="stock__txt"><b>Careem</b><span class="t">Delivery app</span></span></li><li><img class="stock__logo" src="img/stockists/talabat.svg" alt="Talabat logo" loading="lazy" decoding="async"><span class="stock__txt"><b>Talabat</b><span class="t">Delivery app</span></span></li></ul>
     </div>
-    <p class="stock__note rv">Range and availability vary by store. Retailer names belong to their owners.</p>
+    <p class="stock__note rv">Range and availability vary by store. Retailer names and logos belong to their owners.</p>
   </div>
 </section>
 
