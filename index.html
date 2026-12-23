@@ -143,7 +143,7 @@ figure{margin:0}
 @media (max-width:360px){.grid{--cols:1}}
 .slider__track{display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 0 10px;min-width:0}
 .slider__track::-webkit-scrollbar{display:none}
-.slider__track>.card{flex:0 0 clamp(190px,22.5%,280px);scroll-snap-align:start;min-width:0}
+.slider__track>.card{flex:0 0 clamp(11.9rem,22.5%,17.5rem);scroll-snap-align:start;min-width:0}
 @media (max-width:900px){.slider__track>.card{flex-basis:31%}}
 @media (max-width:1100px){.card__desc{font-size:.76rem}}
 @media (max-width:600px){.slider__track>.card{flex-basis:58%}}
@@ -205,7 +205,7 @@ figure{margin:0}
 .stock__grid li{position:relative;overflow:hidden;border-radius:14px;padding:22px;display:grid;gap:10px;align-content:center;min-height:128px;background:#fff;color:var(--ink);box-shadow:0 10px 30px rgba(8,40,20,.18);transition:transform .45s var(--ease),box-shadow .45s}
 .stock__grid li:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(8,40,20,.28)}
 .stock__txt{display:grid;gap:5px;min-width:0}
-.stock__logo{height:46px;width:auto;max-width:170px;object-fit:contain;object-position:left center}
+.stock__logo{height:2.9rem;width:auto;max-width:10.6rem;object-fit:contain;object-position:left center}
 .stock__logo+.stock__txt b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .stock__logo--mark+.stock__txt b{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
 .stock__logo--mark{height:40px}
@@ -354,9 +354,7 @@ dialog.sheet[open]{animation:pop .5s var(--ease)}
 
 /* screens: big monitors scale up, short screens tighten, nothing sideways */
 :root{--wrap:min(77.5rem,100% - clamp(32px,6vw,96px))}
-@media (min-width:1800px){html{font-size:112.5%}}
-@media (min-width:2300px){html{font-size:137.5%}}
-@media (min-width:3200px){html{font-size:175%}}
+html{font-size:clamp(100%,1.04vw,175%)}
 @media (max-height:520px) and (orientation:landscape){.hero__in{padding-block:40px}.hero h1{font-size:clamp(1.8rem,9vh,3rem)}.hero__ig{display:none}}
 h1,h2,h3,p,li,dd,b{overflow-wrap:break-word}
 .slider__btn,.arrow{min-width:44px;min-height:44px}
@@ -401,7 +399,7 @@ html{scroll-padding-top:calc(var(--head) + 28px)}
 .nav.is-stuck{background:rgba(255,255,255,.97);box-shadow:0 14px 40px rgba(6,30,15,.22)}
 .nav.is-away{transform:translateY(calc(-100% - 70px))}
 .nav__in{width:auto;height:var(--head);padding-inline:clamp(14px,1.8vw,24px) clamp(10px,1.2vw,14px);gap:16px}
-.nav__logo img{height:36px}
+.nav__logo img{height:2.25rem}
 .nav__links{gap:2px;font-size:.93rem}
 .nav__links a{display:block;padding:.6em .95em;border-radius:999px;transition:background .2s ease,color .2s ease}
 .nav__links a::after{content:none}
@@ -457,13 +455,13 @@ html{scroll-padding-top:calc(var(--head) + 28px)}
 .inside__list li::before{content:"";flex:none;width:.85em;height:.85em;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px rgba(255,255,255,.08);transition:transform .4s var(--ease-out)}
 .inside__list li.on{opacity:1}
 .inside__list li.on::before{transform:scale(1.25)}
-.bar{position:relative;justify-self:center;width:min(100%,30rem,58vh);aspect-ratio:593/700}
-.bar::before{content:"";position:absolute;inset:8% -8% 2%;border-radius:50%;background:radial-gradient(closest-side,rgba(142,209,74,.22),rgba(142,209,74,0));z-index:-1}
-.bar img{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.bar{position:relative;justify-self:center;width:min(100%,33rem,62vh);aspect-ratio:660/876}
+.bar::before{content:"";position:absolute;inset:4% -14% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(142,209,74,.22),rgba(142,209,74,0));z-index:-1}
+.bar img{position:absolute;inset:0;width:100%;height:100%;will-change:transform;filter:drop-shadow(0 18px 22px rgba(0,0,0,.28))}
 @media (max-width:820px){
   .inside{height:190vh}
   .inside__pin{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:10px}
-  .bar{order:-1;width:min(74vw,38vh)}
+  .bar{order:-1;width:min(70vw,34vh)}
   .inside__copy p{margin-top:.8em;font-size:.95rem}
   .inside__list{margin-top:1em}.inside__list li{padding:.55em 0}
 }
@@ -485,7 +483,7 @@ html{scroll-padding-top:calc(var(--head) + 28px)}
 .foot{font-size:.9rem;padding-top:clamp(36px,5vw,64px)}
 .foot__top{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between}
 .foot__logo{padding:10px 18px;border-radius:12px}
-.foot__logo img{height:34px}
+.foot__logo img{height:2.1rem}
 .foot__nav,.foot__langs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px}
 .foot__nav a{color:var(--paper);text-decoration:none;font-family:var(--display);font-weight:600;font-size:1rem;display:inline-block;padding:.4em 0}
 .foot__nav a:hover,.foot__langs a:hover{color:var(--gold)}
@@ -575,11 +573,11 @@ html{scroll-padding-top:calc(var(--head) + 28px)}
         </ul>
       </div>
       <div class="bar" aria-hidden="true">
-        <img data-l="base" src="img/bar-base.webp" alt="" width="593" height="700" loading="lazy" decoding="async">
-        <img data-l="p2" src="img/bar-p2.webp" alt="" width="593" height="700" loading="lazy" decoding="async">
-        <img data-l="kunafa" src="img/bar-kunafa.webp" alt="" width="593" height="700" loading="lazy" decoding="async">
-        <img data-l="p1" src="img/bar-p1.webp" alt="" width="593" height="700" loading="lazy" decoding="async">
-        <img data-l="top" src="img/bar-top.webp" alt="" width="593" height="700" loading="lazy" decoding="async">
+        <img data-l="base" src="img/bar-base.webp" alt="" width="660" height="876" loading="lazy" decoding="async">
+        <img data-l="p2" src="img/bar-p2.webp" alt="" width="660" height="876" loading="lazy" decoding="async">
+        <img data-l="kunafa" src="img/bar-kunafa.webp" alt="" width="660" height="876" loading="lazy" decoding="async">
+        <img data-l="p1" src="img/bar-p1.webp" alt="" width="660" height="876" loading="lazy" decoding="async">
+        <img data-l="top" src="img/bar-top.webp" alt="" width="660" height="876" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -768,7 +766,7 @@ html{scroll-padding-top:calc(var(--head) + 28px)}
   (function(){
     var nav = document.querySelector('.nav'), inside = document.getElementById('inside');
     var layers = inside ? [].slice.call(inside.querySelectorAll('.bar img')) : [], items = inside ? [].slice.call(inside.querySelectorAll('.inside__list li')) : [];
-    var shut = {top:27, p1:15, kunafa:4, p2:-8, base:-17};          /* % of the layer's own height when the bar is closed */
+    var shut = {top:26.9, p1:11.5, kunafa:-1, p2:-13.4, base:-26.7}, lag = {top:0, p1:.1, kunafa:.18, p2:.1, base:0};          /* % of the layer's own height when the bar is closed */
     var reels = [].slice.call(document.querySelectorAll('.reel__p')), drift = [-.05, .07, -.09];
     var wide = matchMedia('(min-width:901px)'), ticking = false, seen = false;
     [].forEach.call(document.querySelectorAll('.foot__langs a'), function(a){ if(a.getAttribute('hreflang') === (doc.lang || 'en').slice(0,2)) a.setAttribute('aria-current','true'); });
@@ -781,8 +779,8 @@ html{scroll-padding-top:calc(var(--head) + 28px)}
       if(wide.matches && y < innerHeight*1.2) reels.forEach(function(r,i){ if(i < 3) r.style.transform = 'translate3d(0,' + (y*drift[i]).toFixed(1) + 'px,0)'; });
       if(inside && seen){
         var r = inside.getBoundingClientRect(), span = r.height - innerHeight;
-        var p = span > 40 ? Math.min(1, Math.max(0, -r.top/span)) : 1, open = ease(Math.min(1, p/.8));
-        layers.forEach(function(l){ l.style.transform = 'translate3d(0,' + (shut[l.getAttribute('data-l')]*(1 - open)).toFixed(2) + '%,0)'; });
+        var p = span > 40 ? Math.min(1, Math.max(0, (innerHeight*.25 - r.top)/(span + innerHeight*.25))) : 1, open = ease(Math.min(1, p/.8));
+        layers.forEach(function(l){ var k = l.getAttribute('data-l'), o = ease(Math.min(1, Math.max(0, (p - lag[k])/.62))); l.style.transform = 'translate3d(0,' + (shut[k]*(1 - o)).toFixed(2) + '%,0)'; });
         items.forEach(function(li,i){ li.classList.toggle('on', open > .22 + i*.26); });
       }
     }
