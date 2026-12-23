@@ -348,7 +348,7 @@ dialog.sheet[open]{animation:pop .5s var(--ease)}
 .rv-on .banner.rv img{transform:scale(1.08)}
 .rv-on .banner.rv.in img{transform:none;transition:transform 1.8s var(--ease)}
 .rv-on .stock__grid li,.rv-on .rows>*,.rv-on .about dl div,.rv-on .trade__grid>*{opacity:0;transform:translateY(18px)}
-.rv-on .in-list li,.rv-on .in-list>*{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.rv-on .in-list li,.rv-on .in-list>*,.rv-on .about dl.in-list div{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
 .rv-on .stock__grid.in-list li:hover{transform:translateY(-5px);transition-delay:0s}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
 .hero h1 .ln>span{display:block;animation:rise 1s var(--ease) both;animation-delay:calc(.1s + var(--i,0)*.12s)}
@@ -383,13 +383,23 @@ h1,h2,h3,p,li,dd,b{overflow-wrap:break-word}
 [dir="rtl"] .x{right:auto;left:14px}
 [dir="rtl"] :is(.slider__btn,.arrow) svg,[dir="rtl"] .btn svg[data-flip]{transform:scaleX(-1)}
 [dir="rtl"] :is(a[href^="tel:"],a[href^="mailto:"],.ltr){direction:ltr;unicode-bidi:isolate}
+
+/* polish pass */
+@media (min-width:1000px){.stock__grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.facts .btn{margin-top:10px;justify-self:start}
+@media (max-width:700px){
+  .trade__grid .tile:nth-child(-n+3){grid-column:span 4!important;min-height:0;aspect-ratio:3/4}
+  .trade__grid .tile:nth-child(-n+3) img{padding:6% 4% 22%}
+  .trade__grid .tile:nth-child(-n+3) figcaption{left:6px;right:6px;bottom:6px;text-align:center;font-size:.66rem;padding:.4em .3em;line-height:1.2}
+  [dir="rtl"] .trade__grid .tile:nth-child(-n+3) figcaption{left:6px;right:6px}
+}
 </style>
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap nav__in">
-    <a class="nav__logo" href="#top" aria-label="صفحه اصلی Küche"><img src="/img/kuche-logo.png" alt="Küche" width="900" height="348"></a>
+    <a class="nav__logo" href="#top" aria-label="صفحه اصلی Küche"><img src="/img/kuche-logo.webp" alt="Küche" width="360" height="139" fetchpriority="high"></a>
     <ul class="nav__links">
       <li><a href="#chocolate">شکلات دبی</a></li>
       <li><a href="#snacks">آجیل و تخمه</a></li>
@@ -568,7 +578,7 @@ h1,h2,h3,p,li,dd,b{overflow-wrap:break-word}
 
 <footer class="foot">
   <div class="wrap foot__in">
-    <span class="foot__logo"><img src="/img/kuche-logo.png" alt="Küche" width="900" height="348"></span>
+    <span class="foot__logo"><img src="/img/kuche-logo.webp" alt="Küche" width="360" height="139" loading="lazy" decoding="async"></span>
     <span>Küche برندی است از <a href="https://tili.ae" target="_blank" rel="noopener">TiLi Star Trading LLC</a>. تولید امارات متحده عربی.</span>
     <span>© <span id="yr">2026</span> Küche</span>
   </div>
@@ -757,9 +767,10 @@ h1,h2,h3,p,li,dd,b{overflow-wrap:break-word}
   var links = {};
   [].forEach.call(document.querySelectorAll('.nav__links a'), function(a){ links[a.getAttribute('href').slice(1)] = a; });
   var spy = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ for(var k in links) links[k].removeAttribute('aria-current'); if(links[e.target.id]) links[e.target.id].setAttribute('aria-current','true'); } });
+    es.forEach(function(e){ if(e.isIntersecting){ for(var k in links) links[k].removeAttribute('aria-current'); var id = e.target.id === 'more' ? 'snacks' : e.target.id; if(links[id]) links[id].setAttribute('aria-current','true'); } });
   }, {rootMargin:'-40% 0px -55% 0px'});
   Object.keys(links).forEach(function(id){ var s = document.getElementById(id); if(s) spy.observe(s); });
+  [document.querySelector('.hero'), document.getElementById('more')].forEach(function(s){ if(s) spy.observe(s); });
 
   /* lists arrive one item after another */
   if(!doc.classList.contains('rv-on')) return;
