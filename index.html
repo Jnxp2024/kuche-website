@@ -14,7 +14,14 @@
 <meta property="og:site_name" content="Küche">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://kuche.ae/">
-<!--i18n:alternates--><!--/i18n:alternates-->
+<!--i18n:alternates--><link rel="alternate" hreflang="en" href="https://kuche.ae/">
+<link rel="alternate" hreflang="ar" href="https://kuche.ae/ar/">
+<link rel="alternate" hreflang="fa" href="https://kuche.ae/fa/">
+<link rel="alternate" hreflang="ur" href="https://kuche.ae/ur/">
+<link rel="alternate" hreflang="hi" href="https://kuche.ae/hi/">
+<link rel="alternate" hreflang="ru" href="https://kuche.ae/ru/">
+<link rel="alternate" hreflang="zh" href="https://kuche.ae/zh/">
+<link rel="alternate" hreflang="x-default" href="https://kuche.ae/"><!--/i18n:alternates-->
 <meta name="theme-color" content="#0f4a26">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Brand", "@id": "https://kuche.ae/#brand", "name": "Küche", "alternateName": "Kuche", "url": "https://kuche.ae/", "logo": "https://kuche.ae/img/kuche-logo.png", "description": "Küche makes Dubai pistachio kunafa chocolate, roasted nuts, seeds and snacks in the United Arab Emirates.", "sameAs": ["https://www.instagram.com/kuche.ae/"]}</script>
@@ -25,6 +32,9 @@
 <style>
 /* Plan: two pack worlds on one page. Emerald marble with gold veins for Dubai Chocolate, kraft paper for Crunch of Joy.
    Layout: left-aligned editorial columns, pack shots cut out and floating, one orchestrated moment (gold veins drawing across the hero). */
+@font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn-arabic-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Noto Sans Devanagari";src:url("fonts/noto-sans-devanagari-devanagari-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:"Montserrat";src:url("fonts/montserrat-cyrillic-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Poppins";src:url("fonts/poppins-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Poppins";src:url("fonts/poppins-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Poppins";src:url("fonts/poppins-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
@@ -35,8 +45,8 @@
   --gold:#8ed14a; --gold-pale:#d6f0b8;
   --paper:#f3f8ec; --kraft:#e2f0d0; --kraft-deep:#c8e3aa;
   --ink:#12241a; --muted:#4f6355; --leaf:#3f9a1c; --leaf-deep:#2d7d12; --blue:#1a55a8;
-  --display:"Poppins","Helvetica Neue",Arial,sans-serif;
-  --body:"Poppins","Helvetica Neue",Arial,sans-serif;
+  --display:"Poppins","Vazirmatn","Noto Sans Devanagari","Montserrat","PingFang SC","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+  --body:var(--display);
   --wrap:min(1240px,100% - clamp(32px,6vw,96px));
   --ease:cubic-bezier(.2,.7,.2,1);
 }
@@ -353,6 +363,25 @@ h1,h2,h3,p,li,dd,b{overflow-wrap:break-word}
 .slider__btn,.arrow{min-width:44px;min-height:44px}
 .chips button{min-height:44px}
 .gal__thumbs button{flex-basis:60px;height:60px}
+
+/* other languages: right-to-left mirroring and script-specific type */
+.lang ul{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+:lang(ar) :is(h1,h2,h3),:lang(fa) :is(h1,h2,h3),:lang(ur) :is(h1,h2,h3),:lang(hi) :is(h1,h2,h3){letter-spacing:0;line-height:1.35}
+:lang(ar) *,:lang(fa) *,:lang(ur) *,:lang(hi) *{letter-spacing:0}
+:lang(ru) :is(h1,h2,h3){letter-spacing:-.015em;hyphens:none}
+:lang(zh) :is(h1,h2,h3){letter-spacing:0;line-height:1.25}
+:lang(zh) body{line-height:1.8}
+:lang(hi) .hero h1 .ln,:lang(ar) .hero h1 .ln,:lang(fa) .hero h1 .ln,:lang(ur) .hero h1 .ln{padding-block:.12em .2em;margin-block:-.12em 0}
+[dir="rtl"] .card,[dir="rtl"] .card__info{text-align:right}
+[dir="rtl"] .nav__links a::after{transform-origin:right}
+[dir="rtl"] .slider__prog i{left:auto;right:0}
+[dir="rtl"] .hero::after{transform:scaleX(-1)}
+[dir="rtl"] .stock__logo{object-position:right center}
+[dir="rtl"] .tile figcaption{left:auto;right:14px}
+[dir="rtl"] .rows a:hover{padding-left:0;padding-right:14px}
+[dir="rtl"] .x{right:auto;left:14px}
+[dir="rtl"] :is(.slider__btn,.arrow) svg,[dir="rtl"] .btn svg[data-flip]{transform:scaleX(-1)}
+[dir="rtl"] :is(a[href^="tel:"],a[href^="mailto:"],.ltr){direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -603,15 +632,16 @@ h1,h2,h3,p,li,dd,b{overflow-wrap:break-word}
   /* ---------- product sliders ---------- */
   document.querySelectorAll('.slider').forEach(function(sl){
     var tr = sl.querySelector('.slider__track'), th = sl.querySelector('.slider__prog i'), btns = sl.querySelectorAll('.slider__btn');
+    var sgn = document.documentElement.dir === 'rtl' ? -1 : 1;
     function upd(){
-      var max = tr.scrollWidth - tr.clientWidth, frac = tr.clientWidth/tr.scrollWidth, pos = max > 0 ? tr.scrollLeft/max : 0;
-      th.style.width = (frac*100)+'%'; th.style.transform = 'translateX('+(pos*(1-frac)/frac*100)+'%)';
-      btns[0].disabled = tr.scrollLeft < 4; btns[1].disabled = tr.scrollLeft > max - 4;
+      var max = tr.scrollWidth - tr.clientWidth, frac = tr.clientWidth/tr.scrollWidth, at = Math.abs(tr.scrollLeft), pos = max > 0 ? at/max : 0;
+      th.style.width = (frac*100)+'%'; th.style.transform = 'translateX('+(sgn*pos*(1-frac)/frac*100)+'%)';
+      btns[0].disabled = at < 4; btns[1].disabled = at > max - 4;
       sl.querySelector('.slider__bar').style.display = max > 4 ? '' : 'none';
     }
-    function move(d){ tr.scrollBy({left:d*tr.clientWidth*.8, behavior: reduce ? 'auto' : 'smooth'}); }
+    function move(d){ tr.scrollBy({left:sgn*d*tr.clientWidth*.8, behavior: reduce ? 'auto' : 'smooth'}); }
     btns.forEach(function(b){ b.addEventListener('click',function(){ move(+b.getAttribute('data-dir')); }); });
-    tr.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){ move(1); e.preventDefault(); } else if(e.key==='ArrowLeft'){ move(-1); e.preventDefault(); } });
+    tr.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){ move(sgn); e.preventDefault(); } else if(e.key==='ArrowLeft'){ move(-sgn); e.preventDefault(); } });
     tr.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
   });
 
