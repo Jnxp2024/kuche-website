@@ -359,6 +359,8 @@ dialog.sheet[open]{animation:pop .5s var(--ease)}
 html{font-size:100%}
 /* laptops and up run one step smaller so more fits on screen; phones keep full-size text */
 @media (min-width:900px){html{font-size:clamp(84%,.88vw,150%)}}
+/* the whole page, spacing included, sits at 85% on laptop and desktop */
+@media (min-width:900px){html{zoom:.85}}
 @media (max-height:520px) and (orientation:landscape){.hero__in{padding-block:40px}.hero h1{font-size:clamp(1.8rem,9vh,3rem)}.hero__ig{display:none}}
 h1,h2,h3,p,li,dd,b{overflow-wrap:break-word}
 .slider__btn,.arrow{min-width:44px;min-height:44px}
