@@ -356,7 +356,9 @@ dialog.sheet[open]{animation:pop .5s var(--ease)}
 
 /* screens: big monitors scale up, short screens tighten, nothing sideways */
 :root{--wrap:min(77.5rem,100% - clamp(32px,6vw,96px))}
-html{font-size:clamp(100%,1.04vw,175%)}
+html{font-size:100%}
+/* laptops and up run one step smaller so more fits on screen; phones keep full-size text */
+@media (min-width:900px){html{font-size:clamp(87.5%,.92vw,155%)}}
 @media (max-height:520px) and (orientation:landscape){.hero__in{padding-block:40px}.hero h1{font-size:clamp(1.8rem,9vh,3rem)}.hero__ig{display:none}}
 h1,h2,h3,p,li,dd,b{overflow-wrap:break-word}
 .slider__btn,.arrow{min-width:44px;min-height:44px}
