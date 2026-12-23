@@ -114,6 +114,11 @@ def build(code, src, keys):
     def ld(t):
         body = re.search(r">(.*)</script>", t, re.S).group(1)
         data = json.loads(body)
+        if data.get("@type") == "FAQPage":
+            data["inLanguage"] = code
+            for q in data["mainEntity"]:
+                q["name"], q["acceptedAnswer"]["text"] = tr(q["name"]), tr(q["acceptedAnswer"]["text"])
+            return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
         if data.get("@type") != "ItemList": return t
         data["name"] = tr("More Küche products")
         data["inLanguage"] = code
