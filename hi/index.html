@@ -339,7 +339,6 @@ dialog.sheet[open]{animation:pop .5s var(--ease)}
 .menu li:last-child a{border:0}
 .nav .nav__wa{min-height:44px}
 @media (max-width:960px){.nav__burger{display:grid}}
-@media (min-width:961px){.menu{display:none!important}}
 @media (max-width:520px){.nav__wa span{display:none}.nav .nav__wa{padding:0;width:44px;justify-content:center}.nav .nav__wa svg{width:1.35em;height:1.35em}.nav__side{gap:8px}.lang summary{padding:0 .65em}}
 .nav{transition:transform .45s var(--ease)}
 .nav.is-away{transform:translateY(-101%)}
@@ -393,6 +392,108 @@ h1,h2,h3,p,li,dd,b{overflow-wrap:break-word}
   .trade__grid .tile:nth-child(-n+3) figcaption{left:6px;right:6px;bottom:6px;text-align:center;font-size:.66rem;padding:.4em .3em;line-height:1.2}
   [dir="rtl"] .trade__grid .tile:nth-child(-n+3) figcaption{left:6px;right:6px}
 }
+
+/* ===== redesign: floating header, reel cards, ticker, the bar that opens, footer ===== */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--head:4.25rem}
+html{scroll-padding-top:calc(var(--head) + 28px)}
+
+/* header: a floating bar */
+.nav{position:fixed;top:12px;left:0;right:0;margin-inline:auto;width:min(82rem,100% - 24px);border:1px solid rgba(22,33,28,.08);border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 10px 34px rgba(6,30,15,.16);transition:transform .5s var(--ease-out),box-shadow .3s ease,background .3s ease}
+.nav.is-stuck{background:rgba(255,255,255,.97);box-shadow:0 14px 40px rgba(6,30,15,.22)}
+.nav.is-away{transform:translateY(calc(-100% - 70px))}
+.nav__in{width:auto;height:var(--head);padding-inline:clamp(14px,1.8vw,24px) clamp(10px,1.2vw,14px);gap:16px}
+.nav__logo img{height:36px}
+.nav__links{gap:2px;font-size:.93rem}
+.nav__links a{display:block;padding:.6em .95em;border-radius:999px;transition:background .2s ease,color .2s ease}
+.nav__links a::after{content:none}
+.nav__links a:hover{background:var(--paper);color:var(--emerald)}
+.nav__links a[aria-current="true"]{background:var(--emerald);color:#fff}
+.nav .btn,.lang summary,.nav__burger{border-radius:12px}
+.btn:active{transform:scale(.97);transition-duration:.12s}
+.menu{border-radius:0 0 18px 18px;background:transparent;max-height:calc(100dvh - var(--head) - 40px)}
+@media (max-width:1080px){.nav__links{display:none}.nav__burger{display:grid}.menu{display:block}.menu[hidden]{display:none}}
+@media (min-width:1081px){.menu{display:none!important}.nav__burger{display:none}}
+@media (max-width:960px){:root{--head:3.75rem}.nav__in{height:var(--head)}.nav__logo img{height:30px}.nav{top:8px;width:calc(100% - 16px);border-radius:16px}}
+
+/* hero: copy on one side, three upright reels on the other */
+.hero{display:flex;align-items:center;min-height:min(100svh,56rem);background:radial-gradient(70% 90% at 82% 40%,#155c30 0%,var(--emerald-deep) 62%)}
+.hero::after{content:none}
+.hero__in{padding-block:calc(var(--head) + clamp(56px,8vw,110px)) clamp(56px,8vw,110px);position:relative;z-index:1}
+.hero__copy{max-width:min(42rem,50%)}
+.hero h1{font-size:clamp(2.2rem,4.3vw,4rem)}
+.reel{inset:0 max(3vw,calc((100vw - 77.5rem)/2)) 0 auto;width:min(41vw,37rem);gap:clamp(10px,1.2vw,18px);transform:none;align-items:center;z-index:0}
+[dir="rtl"] .reel{inset:0 auto 0 max(3vw,calc((100vw - 77.5rem)/2))}
+.reel__p{flex:1 1 0;height:auto;aspect-ratio:9/16;border-radius:clamp(14px,1.6vw,24px);box-shadow:0 30px 60px rgba(0,0,0,.35);animation:reelin 1s var(--ease-out) both;animation-delay:calc(.15s + var(--n,0)*.12s);will-change:transform}
+.reel__p:nth-child(1){--n:0;margin-top:9%}
+.reel__p:nth-child(2){--n:1;margin-top:-9%}
+.reel__p:nth-child(3){--n:2;margin-top:13%}
+.reel__p:nth-child(n+4){display:none}
+.reel__p video{left:0;width:100%;transform:none}
+@keyframes reelin{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+@media (max-width:900px){
+  .hero h1{font-size:clamp(2.1rem,8.6vw,3.4rem)}
+  .hero{flex-direction:column;align-items:stretch;min-height:0}
+  .hero__in{padding-block:calc(var(--head) + 44px) 8px;order:1}
+  .hero__copy{max-width:36rem}
+  .reel,[dir="rtl"] .reel{position:relative;inset:auto;order:2;width:auto;margin:28px 16px 0;padding-bottom:44px;align-items:flex-start}
+  .reel__p:nth-child(1){margin-top:7%}.reel__p:nth-child(2){margin-top:0}.reel__p:nth-child(3){margin-top:12%}
+}
+
+/* ticker of the range */
+.ticker{background:var(--gold);color:var(--emerald-deep);overflow:hidden;direction:ltr;font-family:var(--display);font-weight:600;font-size:clamp(.95rem,1.4vw,1.15rem);letter-spacing:-.01em}
+.ticker__run{display:flex;width:max-content;animation:ticker 60s linear infinite}
+.ticker span{display:inline-flex;align-items:center;gap:1.6em;padding:.95em .8em;white-space:nowrap}
+.ticker span::after{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--emerald);opacity:.55}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@media (hover:hover){.ticker:hover .ticker__run{animation-play-state:paused}}
+
+/* the bar that opens as you scroll */
+.w-choc{padding-top:0}
+.inside{height:210vh}
+.inside__pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding-top:var(--head)}
+.inside__copy h2{font-size:clamp(2.1rem,4.4vw,3.8rem)}
+.inside__copy p{max-width:32em;margin-top:1.3em;color:rgba(243,248,236,.8)}
+.inside__list{list-style:none;margin:2.2em 0 0;padding:0;display:grid;gap:2px;max-width:24em}
+.inside__list li{display:flex;align-items:center;gap:.9em;padding:.85em 0;border-top:1px solid rgba(214,240,184,.16);font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,1.6vw,1.3rem);opacity:.32;transition:opacity .4s ease}
+.inside__list li::before{content:"";flex:none;width:.85em;height:.85em;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px rgba(255,255,255,.08);transition:transform .4s var(--ease-out)}
+.inside__list li.on{opacity:1}
+.inside__list li.on::before{transform:scale(1.25)}
+.bar{position:relative;justify-self:center;width:min(100%,30rem,58vh);aspect-ratio:593/700}
+.bar::before{content:"";position:absolute;inset:8% -8% 2%;border-radius:50%;background:radial-gradient(closest-side,rgba(142,209,74,.22),rgba(142,209,74,0));z-index:-1}
+.bar img{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+@media (max-width:820px){
+  .inside{height:190vh}
+  .inside__pin{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:10px}
+  .bar{order:-1;width:min(74vw,38vh)}
+  .inside__copy p{margin-top:.8em;font-size:.95rem}
+  .inside__list{margin-top:1em}.inside__list li{padding:.55em 0}
+}
+@media (max-height:560px){.inside{height:auto}.inside__pin{position:static;height:auto;padding-block:calc(var(--head) + 40px) 40px}}
+@media (prefers-reduced-motion:reduce){.inside{height:auto}.inside__pin{position:static;height:auto;padding-block:calc(var(--head) + 48px) 48px}.inside__list li{opacity:1}}
+
+/* product cards: the pack lifts toward you */
+@media (hover:hover){
+  .card:hover{transform:none}
+  .card.card--plain:hover .card__stage img.front{transform:translateY(-8px) rotate(-3deg) scale(1.05)}
+  .card__stage img.front{transition:transform .45s var(--ease-out),opacity .35s}
+  .card h3{transition:color .2s ease}
+  .w-snack .card:hover h3,.w-more .card:hover h3{color:var(--leaf-deep)}
+  .w-choc .card:hover h3{color:var(--gold)}
+}
+.card:active .card__stage img.front{transform:scale(.97)}
+
+/* footer */
+.foot{font-size:.9rem;padding-top:clamp(36px,5vw,64px)}
+.foot__top{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between}
+.foot__logo{padding:10px 18px;border-radius:12px}
+.foot__logo img{height:34px}
+.foot__nav,.foot__langs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px}
+.foot__nav a{color:var(--paper);text-decoration:none;font-family:var(--display);font-weight:600;font-size:1rem;display:inline-block;padding:.4em 0}
+.foot__nav a:hover,.foot__langs a:hover{color:var(--gold)}
+.foot__langs{margin-top:26px;padding-top:22px;border-top:1px solid rgba(243,248,236,.12);gap:4px 22px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.foot__langs a{text-decoration:none;display:inline-block;padding:.45em 0}
+.foot__langs a[aria-current="true"]{color:var(--gold)}
+.foot__in{padding-block:22px 28px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -460,13 +561,30 @@ h1,h2,h3,p,li,dd,b{overflow-wrap:break-word}
   </div>
 </section>
 
+<div class="ticker" aria-hidden="true"><div class="ticker__run"><span>Pistachio Kunafa</span><span>Pistachio Kunafa, 0 Added Sugar</span><span>Angel Hair</span><span>Dates Choco</span><span>Saffron</span><span>Chocolate Dates</span><span>Rêve Wafer Roll</span><span>Chocolate Pecans</span><span>Chocolate Coffee Beans</span><span>Chocorevae Chocowafer</span><span>Japanese Rice Crackers</span><span>Peanuts in Shell</span><span>Classic Mix Nuts</span><span>Golden Corn Mix</span><span>Golden Peanut Mix</span><span>Roasted Sunflower Seeds</span><span>Golden Seeds Mix</span><span>Roasted Peanuts</span><span>PandaPopz</span><span>Protein &amp; Energy Mixes</span><span>Pistachio Kunafa</span><span>Pistachio Kunafa, 0 Added Sugar</span><span>Angel Hair</span><span>Dates Choco</span><span>Saffron</span><span>Chocolate Dates</span><span>Rêve Wafer Roll</span><span>Chocolate Pecans</span><span>Chocolate Coffee Beans</span><span>Chocorevae Chocowafer</span><span>Japanese Rice Crackers</span><span>Peanuts in Shell</span><span>Classic Mix Nuts</span><span>Golden Corn Mix</span><span>Golden Peanut Mix</span><span>Roasted Sunflower Seeds</span><span>Golden Seeds Mix</span><span>Roasted Peanuts</span><span>PandaPopz</span><span>Protein &amp; Energy Mixes</span></div></div>
 
 <section class="sec w-choc" id="chocolate">
-  <div class="wrap">
-    <div class="head">
-      <div class="rv"><h2>दुबई चॉकलेट</h2></div>
-      <p class="rv">बेल्जियन चॉकलेट बार जिनमें पिस्ता क्रीम और कुरकुरा कुनाफ़ा भरा है। मिल्क, डार्क, कैमल मिल्क और कैमल मिल्क डार्क में, और एंजेल हेयर, खजूर और केसर फ़्लेवर में उपलब्ध।</p>
+  <div class="inside" id="inside">
+    <div class="wrap inside__pin">
+      <div class="inside__copy">
+        <h2>दुबई चॉकलेट</h2>
+        <p>बेल्जियन चॉकलेट बार जिनमें पिस्ता क्रीम और कुरकुरा कुनाफ़ा भरा है। मिल्क, डार्क, कैमल मिल्क और कैमल मिल्क डार्क में, और एंजेल हेयर, खजूर और केसर फ़्लेवर में उपलब्ध।</p>
+        <ul class="inside__list">
+          <li style="--c:#6b4129">बेल्जियन चॉकलेट</li>
+          <li style="--c:#9cb83f">पिस्ता क्रीम</li>
+          <li style="--c:#efd08a">कुरकुरा कुनाफ़ा</li>
+        </ul>
+      </div>
+      <div class="bar" aria-hidden="true">
+        <img data-l="base" src="/img/bar-base.webp" alt="" width="593" height="700" loading="lazy" decoding="async">
+        <img data-l="p2" src="/img/bar-p2.webp" alt="" width="593" height="700" loading="lazy" decoding="async">
+        <img data-l="kunafa" src="/img/bar-kunafa.webp" alt="" width="593" height="700" loading="lazy" decoding="async">
+        <img data-l="p1" src="/img/bar-p1.webp" alt="" width="593" height="700" loading="lazy" decoding="async">
+        <img data-l="top" src="/img/bar-top.webp" alt="" width="593" height="700" loading="lazy" decoding="async">
+      </div>
     </div>
+  </div>
+  <div class="wrap">
     <figure class="banner rv"><img src="/img/story-skyline.webp" alt="दुबई की स्काइलाइन के सामने मेज़ पर टूटा हुआ Küche पिस्ता कुनाफ़ा बार" loading="lazy" width="1600" height="1600"><figcaption><b>दुबई में बना</b><span>केसर पिस्ता कुनाफ़ा बार</span></figcaption></figure>
     <div class="slider"><div class="slider__track" tabindex="0" aria-label="दुबई चॉकलेट प्रोडक्ट"><button type="button" class="card card--plain" data-open="pistachio-kunafa" data-v="0" aria-label="Pistachio Kunafa, मिल्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/pistachio-kunafa-milk.webp" alt="Küche Pistachio Kunafa Milk पैक" loading="lazy" width="486" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट बार</span><h3>Pistachio Kunafa</h3><span class="card__foot"><i style="background:#8a5a3a"></i><span>मिल्क</span></span></span></button><button type="button" class="card card--plain" data-open="pistachio-kunafa" data-v="1" aria-label="Pistachio Kunafa, डार्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/pistachio-kunafa-dark.webp" alt="Küche Pistachio Kunafa Dark पैक" loading="lazy" width="491" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट बार</span><h3>Pistachio Kunafa</h3><span class="card__foot"><i style="background:#3a2318"></i><span>डार्क</span></span></span></button><button type="button" class="card card--plain" data-open="pistachio-kunafa" data-v="2" aria-label="Pistachio Kunafa, कैमल मिल्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/pistachio-kunafa-camel-milk.webp" alt="Küche Pistachio Kunafa Camel Milk पैक" loading="lazy" width="524" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट बार</span><h3>Pistachio Kunafa</h3><span class="card__foot"><i style="background:#c9a36a"></i><span>कैमल मिल्क</span></span></span></button><button type="button" class="card card--plain" data-open="pistachio-kunafa" data-v="3" aria-label="Pistachio Kunafa, कैमल मिल्क डार्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/pistachio-kunafa-camel-milk-dark.webp" alt="Küche Pistachio Kunafa Camel Milk Dark पैक" loading="lazy" width="527" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट बार</span><h3>Pistachio Kunafa</h3><span class="card__foot"><i style="background:#5b3a26"></i><span>कैमल मिल्क डार्क</span></span></span></button><button type="button" class="card card--plain" data-open="zero-added-sugar" data-v="0" aria-label="Pistachio Kunafa, 0 Added Sugar, मिल्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/zero-added-sugar-milk.webp" alt="Küche Pistachio Kunafa, 0 Added Sugar Milk पैक" loading="lazy" width="531" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट बार</span><h3>Pistachio Kunafa, 0 Added Sugar</h3><span class="card__foot"><i style="background:#8a5a3a"></i><span>मिल्क</span></span></span></button><button type="button" class="card card--plain" data-open="zero-added-sugar" data-v="1" aria-label="Pistachio Kunafa, 0 Added Sugar, डार्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/zero-added-sugar-dark.webp" alt="Küche Pistachio Kunafa, 0 Added Sugar Dark पैक" loading="lazy" width="526" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट बार</span><h3>Pistachio Kunafa, 0 Added Sugar</h3><span class="card__foot"><i style="background:#3a2318"></i><span>डार्क</span></span></span></button><button type="button" class="card card--plain" data-open="zero-added-sugar" data-v="2" aria-label="Pistachio Kunafa, 0 Added Sugar, कैमल मिल्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/zero-added-sugar-camel-milk.webp" alt="Küche Pistachio Kunafa, 0 Added Sugar Camel Milk पैक" loading="lazy" width="522" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट बार</span><h3>Pistachio Kunafa, 0 Added Sugar</h3><span class="card__foot"><i style="background:#c9a36a"></i><span>कैमल मिल्क</span></span></span></button><button type="button" class="card card--plain" data-open="zero-added-sugar" data-v="3" aria-label="Pistachio Kunafa, 0 Added Sugar, कैमल मिल्क डार्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/zero-added-sugar-camel-milk-dark.webp" alt="Küche Pistachio Kunafa, 0 Added Sugar Camel Milk Dark पैक" loading="lazy" width="542" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट बार</span><h3>Pistachio Kunafa, 0 Added Sugar</h3><span class="card__foot"><i style="background:#5b3a26"></i><span>कैमल मिल्क डार्क</span></span></span></button><button type="button" class="card card--plain" data-open="angel-hair" data-v="0" aria-label="Angel Hair, मिल्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/angel-hair-milk.webp" alt="Küche Angel Hair Milk पैक" loading="lazy" width="430" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट बार</span><h3>Angel Hair</h3><span class="card__foot"><i style="background:#8a5a3a"></i><span>मिल्क</span></span></span></button><button type="button" class="card card--plain" data-open="angel-hair" data-v="1" aria-label="Angel Hair, डार्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/angel-hair-dark.webp" alt="Küche Angel Hair Dark पैक" loading="lazy" width="426" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट बार</span><h3>Angel Hair</h3><span class="card__foot"><i style="background:#3a2318"></i><span>डार्क</span></span></span></button><button type="button" class="card card--plain" data-open="dates-choco" data-v="0" aria-label="Dates Choco, मिल्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/dates-choco-milk.webp" alt="Küche Dates Choco Milk पैक" loading="lazy" width="432" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट बार</span><h3>Dates Choco</h3><span class="card__foot"><i style="background:#8a5a3a"></i><span>मिल्क</span></span></span></button><button type="button" class="card card--plain" data-open="dates-choco" data-v="1" aria-label="Dates Choco, डार्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/dates-choco-dark.webp" alt="Küche Dates Choco Dark पैक" loading="lazy" width="429" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट बार</span><h3>Dates Choco</h3><span class="card__foot"><i style="background:#3a2318"></i><span>डार्क</span></span></span></button><button type="button" class="card card--plain" data-open="saffron" data-v="0" aria-label="Saffron, मिल्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/saffron-milk.webp" alt="Küche Saffron Milk पैक" loading="lazy" width="428" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट बार</span><h3>Saffron</h3><span class="card__foot"><i style="background:#8a5a3a"></i><span>मिल्क</span></span></span></button><button type="button" class="card card--plain" data-open="saffron" data-v="1" aria-label="Saffron, डार्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/saffron-dark.webp" alt="Küche Saffron Dark पैक" loading="lazy" width="430" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट बार</span><h3>Saffron</h3><span class="card__foot"><i style="background:#3a2318"></i><span>डार्क</span></span></span></button><button type="button" class="card card--plain" data-open="chocolate-dates" data-v="0" aria-label="Chocolate Dates, मिल्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/chocolate-dates-milk.webp" alt="Küche Chocolate Dates Milk पैक" loading="lazy" width="484" height="900"></span><span class="card__meta"><span class="card__line">खजूर · पिस्ता · कुनाफ़ा</span><h3>Chocolate Dates</h3><span class="card__foot"><i style="background:#8a5a3a"></i><span>मिल्क</span></span></span></button><button type="button" class="card card--plain" data-open="chocolate-dates" data-v="1" aria-label="Chocolate Dates, डार्क: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/chocolate-dates-dark.webp" alt="Küche Chocolate Dates Dark पैक" loading="lazy" width="476" height="900"></span><span class="card__meta"><span class="card__line">खजूर · पिस्ता · कुनाफ़ा</span><h3>Chocolate Dates</h3><span class="card__foot"><i style="background:#3a2318"></i><span>डार्क</span></span></span></button><button type="button" class="card card--plain" data-open="reve-wafer-roll" data-v="0" aria-label="Rêve Wafer Roll, पिस्ता: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/reve-wafer-roll-pistachio.webp" alt="Küche Rêve Wafer Roll Pistachio पैक" loading="lazy" width="462" height="900"></span><span class="card__meta"><span class="card__line">दुबई वेफ़र रोल</span><h3>Rêve Wafer Roll</h3><span class="card__foot"><i style="background:#8aa84a"></i><span>पिस्ता</span></span></span></button><button type="button" class="card card--plain" data-open="reve-wafer-roll" data-v="1" aria-label="Rêve Wafer Roll, बादाम: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/reve-wafer-roll-almond.webp" alt="Küche Rêve Wafer Roll Almond पैक" loading="lazy" width="462" height="900"></span><span class="card__meta"><span class="card__line">दुबई वेफ़र रोल</span><h3>Rêve Wafer Roll</h3><span class="card__foot"><i style="background:#c79a5f"></i><span>बादाम</span></span></span></button><button type="button" class="card card--plain" data-open="pecans" data-v="0" aria-label="Chocolate Pecans, डार्क चॉकलेट: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/pecans-dark-chocolate.webp" alt="Küche Chocolate Pecans Dark Chocolate पैक" loading="lazy" width="447" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट</span><h3>Chocolate Pecans</h3><span class="card__foot"><i style="background:#3a2318"></i><span>डार्क चॉकलेट</span></span></span></button><button type="button" class="card card--plain" data-open="pecans" data-v="1" aria-label="Chocolate Pecans, कैरेमल व्हाइट: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/pecans-caramelised-white.webp" alt="Küche Chocolate Pecans Caramelised White पैक" loading="lazy" width="447" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट</span><h3>Chocolate Pecans</h3><span class="card__foot"><i style="background:#d08a3c"></i><span>कैरेमल व्हाइट</span></span></span></button><button type="button" class="card card--plain" data-open="coffee-beans" data-v="0" aria-label="Chocolate Coffee Beans, डार्क चॉकलेट: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/coffee-beans-dark-chocolate.webp" alt="Küche Chocolate Coffee Beans Dark Chocolate पैक" loading="lazy" width="514" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट</span><h3>Chocolate Coffee Beans</h3><span class="card__foot"><i style="background:#3a2318"></i><span>डार्क चॉकलेट</span></span></span></button><button type="button" class="card card--plain" data-open="coffee-beans" data-v="1" aria-label="Chocolate Coffee Beans, कैरेमल व्हाइट: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/coffee-beans-caramelised-white.webp" alt="Küche Chocolate Coffee Beans Caramelised White पैक" loading="lazy" width="513" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉकलेट</span><h3>Chocolate Coffee Beans</h3><span class="card__foot"><i style="background:#d08a3c"></i><span>कैरेमल व्हाइट</span></span></span></button><button type="button" class="card card--plain" data-open="chocorevae" data-v="0" aria-label="Chocorevae Chocowafer, चॉको वेफ़र हेज़लनट: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/chocorevae-choco-wafer-hazelnut.webp" alt="Küche Chocorevae Chocowafer Choco Wafer Hazelnut पैक" loading="lazy" width="638" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉको वेफ़र</span><h3>Chocorevae Chocowafer</h3><span class="card__foot"><i style="background:#7a4a2a"></i><span>चॉको वेफ़र हेज़लनट</span></span></span></button><button type="button" class="card card--plain" data-open="chocorevae" data-v="1" aria-label="Chocorevae Chocowafer, कॉफ़ी लाटे वेफ़र: तस्वीरें और जानकारी देखें"><span class="card__stage"><img class="front" src="/img/chocorevae-coffee-latte-wafer.webp" alt="Küche Chocorevae Chocowafer Coffee Latte Wafer पैक" loading="lazy" width="650" height="900"></span><span class="card__meta"><span class="card__line">दुबई चॉको वेफ़र</span><h3>Chocorevae Chocowafer</h3><span class="card__foot"><i style="background:#b98a5a"></i><span>कॉफ़ी लाटे वेफ़र</span></span></span></button></div><div class="slider__bar"><div class="slider__prog" aria-hidden="true"><i></i></div><button type="button" class="slider__btn" data-dir="-1" aria-label="पिछले प्रोडक्ट"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="slider__btn" data-dir="1" aria-label="और प्रोडक्ट"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
   </div>
@@ -577,10 +695,16 @@ h1,h2,h3,p,li,dd,b{overflow-wrap:break-word}
 </main>
 
 <footer class="foot">
-  <div class="wrap foot__in">
-    <span class="foot__logo"><img src="/img/kuche-logo.webp" alt="Küche" width="360" height="139" loading="lazy" decoding="async"></span>
-    <span>Küche इस कंपनी का ब्रांड है: <a href="https://tili.ae" target="_blank" rel="noopener">TiLi Star Trading LLC</a>। संयुक्त अरब अमीरात में बना।</span>
-    <span>© <span id="yr">2026</span> Küche</span>
+  <div class="wrap">
+    <div class="foot__top">
+      <span class="foot__logo"><img src="/img/kuche-logo.webp" alt="Küche" width="360" height="139" loading="lazy" decoding="async"></span>
+      <ul class="foot__nav"><li><a href="#chocolate">दुबई चॉकलेट</a></li><li><a href="#snacks">मेवे और बीज</a></li><li><a href="#where-to-buy">कहाँ से खरीदें</a></li><li><a href="#about">हमारे बारे में</a></li><li><a href="#trade">होलसेल</a></li><li><a href="#contact">संपर्क</a></li></ul>
+    </div>
+    <ul class="foot__langs"><li><a href="/" hreflang="en" lang="en">English</a></li><li><a href="/ar/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/fa/" hreflang="fa" lang="fa">فارسی</a></li><li><a href="/ur/" hreflang="ur" lang="ur">اردو</a></li><li><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/zh/" hreflang="zh" lang="zh">中文</a></li></ul>
+    <div class="foot__in">
+      <span>Küche इस कंपनी का ब्रांड है: <a href="https://tili.ae" target="_blank" rel="noopener">TiLi Star Trading LLC</a>। संयुक्त अरब अमीरात में बना।</span>
+      <span>© <span id="yr">2026</span> Küche</span>
+    </div>
   </div>
 </footer>
 
@@ -639,6 +763,37 @@ h1,h2,h3,p,li,dd,b{overflow-wrap:break-word}
   function stopReel(){ running = false; timers.forEach(function(t){ clearTimeout(t); clearInterval(t); }); timers = []; panels.forEach(function(v){ v.pause(); }); }
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es[0].isIntersecting ? startReel() : stopReel(); },{threshold:.05}).observe(document.querySelector('.hero')); } else startReel();
   document.addEventListener('visibilitychange',function(){ document.hidden ? stopReel() : startReel(); });
+
+
+  /* ---------- redesign: header state, hero reels drift, the bar opens with the scroll ---------- */
+  (function(){
+    var nav = document.querySelector('.nav'), inside = document.getElementById('inside');
+    var layers = inside ? [].slice.call(inside.querySelectorAll('.bar img')) : [], items = inside ? [].slice.call(inside.querySelectorAll('.inside__list li')) : [];
+    var shut = {top:27, p1:15, kunafa:4, p2:-8, base:-17};          /* % of the layer's own height when the bar is closed */
+    var reels = [].slice.call(document.querySelectorAll('.reel__p')), drift = [-.05, .07, -.09];
+    var wide = matchMedia('(min-width:901px)'), ticking = false, seen = false;
+    [].forEach.call(document.querySelectorAll('.foot__langs a'), function(a){ if(a.getAttribute('hreflang') === (doc.lang || 'en').slice(0,2)) a.setAttribute('aria-current','true'); });
+    function ease(t){ return t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2; }
+    function frame(){
+      ticking = false;
+      var y = scrollY;
+      nav.classList.toggle('is-stuck', y > 24);
+      if(reduce) return;
+      if(wide.matches && y < innerHeight*1.2) reels.forEach(function(r,i){ if(i < 3) r.style.transform = 'translate3d(0,' + (y*drift[i]).toFixed(1) + 'px,0)'; });
+      if(inside && seen){
+        var r = inside.getBoundingClientRect(), span = r.height - innerHeight;
+        var p = span > 40 ? Math.min(1, Math.max(0, -r.top/span)) : 1, open = ease(Math.min(1, p/.8));
+        layers.forEach(function(l){ l.style.transform = 'translate3d(0,' + (shut[l.getAttribute('data-l')]*(1 - open)).toFixed(2) + '%,0)'; });
+        items.forEach(function(li,i){ li.classList.toggle('on', open > .22 + i*.26); });
+      }
+    }
+    function tick(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
+    if(inside && !reduce){
+      layers.forEach(function(l){ l.style.transform = 'translate3d(0,' + shut[l.getAttribute('data-l')] + '%,0)'; });
+      if('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen = es[0].isIntersecting; tick(); },{rootMargin:'20% 0px'}).observe(inside); else seen = true;
+    }
+    addEventListener('scroll', tick, {passive:true}); addEventListener('resize', tick); frame();
+  })();
 
   /* ---------- product sliders ---------- */
   document.querySelectorAll('.slider').forEach(function(sl){
